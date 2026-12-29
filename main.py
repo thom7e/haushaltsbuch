@@ -14,7 +14,7 @@ import jwt  # PyJWT
 from fastapi import Query
 from import_kontoauszug import (
     parse_statement_bytes, build_plan, commit_plan,
-    LEBENSMITTEL_ACC, RENTENSPAREN_ACC,
+    LEBENSMITTEL_ACC, RENTENSPAREN_ACC, TRUDI_ACC,
 )
 
 
@@ -987,6 +987,7 @@ def delete_booking(booking_id: str, user=Depends(get_current_user)):
 STATEMENT_IMPORT_ACC_NAMES = {
     RENTENSPAREN_ACC: "Rentensparen Sammelkonto",
     LEBENSMITTEL_ACC: "Lebensmittel",
+    TRUDI_ACC: "Trudi",
 }
 
 @app.post("/api/statement-import")

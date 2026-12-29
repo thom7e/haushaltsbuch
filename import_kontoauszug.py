@@ -30,6 +30,7 @@ DB_PATH = os.environ.get("DB_PATH", os.path.join(os.path.dirname(__file__), "db.
 
 LEBENSMITTEL_ACC = "4f41ae14-3a8f-4a31-8f76-9db052a0f910"   # Lebensmittel Trade Republic (= Lebenskonto)
 RENTENSPAREN_ACC = "5e30d1a6-50f8-41bb-a362-c16308e04a4d"   # Traderepublic Rentensparen Sammelkonto
+TRUDI_ACC = "658821c3-3e44-4d39-b753-31ef837185c4"          # Trudi (Hundefutter)
 
 MONTHS = {
     "jan": 1, "feb": 2, "mär": 3, "mrz": 3, "apr": 4, "mai": 5, "jun": 6,
@@ -156,6 +157,8 @@ def classify(t):
         if "Thomas Kurfiss" in desc:
             return "skip", "Interner Consorsbank<->Trade-Transfer (bereits modelliert)"
         return "book", LEBENSMITTEL_ACC
+    if "zooplus" in desc.lower():
+        return "book", TRUDI_ACC
     return "book", LEBENSMITTEL_ACC
 
 
@@ -199,7 +202,7 @@ def main():
         print(f"  {t['date']}  {t['signed_amount']:>10.2f}  {t['typ']:16} {t['desc'][:55]:55} | {reason}")
 
     print(f"\n{len(to_book)} werden gebucht:")
-    acc_names = {RENTENSPAREN_ACC: "Rentensparen Sammelkonto", LEBENSMITTEL_ACC: "Lebensmittel"}
+    acc_names = {RENTENSPAREN_ACC: "Rentensparen Sammelkonto", LEBENSMITTEL_ACC: "Lebensmittel", TRUDI_ACC: "Trudi"}
     for t, target, _ in to_book:
         print(f"  {t['date']}  {t['signed_amount']:>10.2f}  -> {acc_names[target]:26} | {t['typ']:16} {t['desc'][:45]}")
 
